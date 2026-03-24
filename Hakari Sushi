@@ -1,0 +1,67 @@
+create table funcionarios(
+cod_funcionario int primary key not null,
+nome_funcionario varchar(25) not null,
+cargo_funcionario varchar(20) not null
+);
+create table clientes(
+cod_cliente int primary key not null,
+nome_cliente varchar(25) not null,
+tipo_pedido varchar(20) not null
+);
+create table pedidos(
+cod_pedido int primary key not null,
+nome_pedido varchar(25) not null,
+tipo_pedido varchar(20) not null
+);
+insert into clientes
+values
+(1, 'Thiago', 'Delivery'),
+(2, 'Roberta', 'Mesa 3'),
+(3, 'Fernanda', 'Delivery');
+insert into pedidos
+values
+(1, 'Barca de sushi', 'Delivery'),
+(2, 'Rodizio', 'Mesa 3'),
+(3, '40 hots rolls', 'Delivery');
+insert into funcionarios
+values
+(1, 'André', 'Sushiman'),
+(2, 'Mariam', 'Atendente'),
+(3, 'Junior', 'Cozinheiro'),
+(4, 'Maria', 'Cozinheira'),
+(5, 'Felipe', 'Garçom');
+
+alter table pedidos
+add column cod_cliente int;
+alter table pedidos 
+add column cod_funcionario int;
+
+alter table pedidos
+add foreign key (cod_cliente) references clientes(cod_cliente);
+
+alter table pedidos
+add foreign key (cod_funcionario) references funcionarios(cod_funcionario);
+
+update pedidos
+set cod_cliente = 1, cod_funcionario = 1
+where cod_pedido = 1;
+
+update pedidos
+set cod_cliente = 2, cod_funcionario = 3
+where cod_pedido = 2;
+
+update pedidos
+set cod_cliente = 3, cod_funcionario = 4
+where cod_pedido = 3;
+
+select
+p.cod_pedido,
+c.nome_cliente,
+f.nome_funcionario,
+p.nome_pedido
+from pedidos p
+join clientes c on p.cod_cliente = c.cod_cliente
+join funcionarios f on p.cod_funcionario = f.cod_funcionario;
+
+
+select * from pedidos
